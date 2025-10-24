@@ -1,0 +1,8 @@
+PATCH http://localhost:3000/todos/2
+Content-Type: application/json
+
+{
+    "title": "Update xcode",
+    "description": "update xcode beyond my better judgement",
+    "completed": false
+}
