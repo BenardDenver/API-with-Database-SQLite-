@@ -85,16 +85,16 @@ db.run('INSERT INTO todos (title, description, completed) VALUES (?, ?, ?)', [ti
 // Update a todo
 app.put('/todos/:id', (req, res) => {
   const { id } = req.params;
-  const { title, completed } = req.body;
+  const { title, description, completed } = req.body;
 
   db.run(
-    'UPDATE todos SET title = ?, completed = ? WHERE id = ?',
-    [title, completed ? 1 : 0, id],
+    'UPDATE todos SET title = ?, description = ?, completed = ? WHERE id = ?',
+    [title, description, completed ? 1 : 0, id],
     function (err) {
       if (err) return res.status(500).json({ error: err.message });
       if (this.changes === 0)
         return res.status(404).json({ error: 'Todo not found' });
-      res.json({ id, title, completed });
+      res.json({ id: parseInt(id), title, description, completed });
     }
   );
 });

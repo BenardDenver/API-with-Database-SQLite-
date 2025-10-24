@@ -1,4 +1,4 @@
-PATCH http://localhost:3000/todos/2
+PUT http://localhost:3000/todos/2
 Content-Type: application/json
 
 {
